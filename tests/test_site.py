@@ -94,11 +94,12 @@ class ResultsMatchData(unittest.TestCase):
 
     def test_match_list_agrees_with_the_totals(self):
         self.assertEqual(len(MATCHES["rows"]), RESULTS["matches"]["kept"])
-        self.assertEqual(sum(row[7] for row in MATCHES["rows"]), RESULTS["score"]["right"])
-        for position, name in enumerate(MATCHES["indicators"]):
-            flags = [row[3][position] for row in MATCHES["rows"]]
-            self.assertEqual(flags.count("1"), RESULTS["indicators"][name]["better_count"])
-            self.assertEqual(len(flags) - flags.count("x"), RESULTS["indicators"][name]["comparable"])
+        self.assertEqual(sum(row[5] for row in MATCHES["rows"]), RESULTS["score"]["right"])
+
+    def test_the_two_groups_cover_every_comparable_match(self):
+        for name, r in RESULTS["indicators"].items():
+            self.assertEqual(r["better_count"] + r["not_better_count"], r["comparable"], name)
+            self.assertAlmostEqual(r["better"] + r["not_better"], 100, places=6, msg=name)
 
 
 class ResultsMatchNotebook(unittest.TestCase):
@@ -181,6 +182,14 @@ class PageMatchesResults(unittest.TestCase):
                 else:
                     self.assertEqual(shown, expected)
 
+    def test_main_visual(self):
+        """Les deux segments de la barre ont la largeur des parts qu'ils affichent."""
+        r = RESULTS["indicators"]["first_serve_win"]
+        self.assertIn(f'id="segment-oui" class="oui" width="{r["better"]}%"', HTML)
+        self.assertIn(f'id="segment-non" class="non" x="{r["better"]}%" width="{r["not_better"]}%"', HTML)
+        labels = [float(n.replace(",", ".")) for n in re.findall(r'<text id="texte-[^>]+>(\d+,\d)', HTML)]
+        self.assertEqual(labels, [r["better"], r["not_better"]])
+
     def test_readme_table(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         labels = {"Points gagnés sur 1re balle": "first_serve_win", "Points gagnés sur 2e balle": "second_serve_win",
@@ -195,6 +204,7 @@ class PageMatchesResults(unittest.TestCase):
         """Un nombre décimal ajouté à la main dans la page doit être relié aux résultats."""
         body = HTML.split("<body>")[1]
         body = re.sub(r'<(\w+)[^>]*data-v="[^"]*"[^>]*>[^<]*</\1>', "", body)
+        body = re.sub(r"<svg role=.*?</svg>", "", body, flags=re.S)  # vérifié par test_main_visual
         text = re.sub(r"<[^>]+>", "", body)
         weights = {"0,4", "0,3", "0,2", "0,1"}  # poids du Serve Score et effet de la disqualification
         self.assertEqual(set(re.findall(r"\d+,\d+", text)) - weights, set())
@@ -235,6 +245,17 @@ class PageStructure(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         for target in re.findall(r"\]\((?!https?://|#)([^)]+)\)", readme):
             self.assertTrue((ROOT / target).exists(), target)
+
+    def test_author_name(self):
+        """Le nom s'écrit avec deux tirets, partout."""
+        name = "Antonin CAVORY--DUPUIS"
+        self.assertIn(f'<meta name="author" content="{name}">', HTML)
+        self.assertIn(f'<h3 class="nom-auteur">{name}</h3>', HTML)
+        self.assertIn(name, HTML.split("<footer")[1])
+        for path in [ROOT / "README.md", SITE / "index.html", *ROOT.glob("docs/*.md")]:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(name, text, path.name)
+            self.assertEqual(len(re.findall("cavory", text, re.I)), text.count(name), path.name)
 
     def test_no_emoji(self):
         files = [ROOT / "README.md", ROOT / "notebooks" / "analyse_atp.ipynb", *ROOT.glob("docs/*.md"),

@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Analyse du service ATP : ce qui distingue le vainqueur du perdant</title>
-  <meta name="description" content="Étude de 2 075 matchs du circuit ATP joués de janvier à août 2023 : quels indicateurs de service distinguent le vainqueur du perdant, et la surface y change-t-elle quelque chose ?">
-  <meta name="author" content="Antonin Cavory-Dupuis">
+  <title>Analyse du service ATP : étude statistique de 2 075 matchs</title>
+  <meta name="description" content="Étude statistique de 2 075 matchs du circuit ATP, de janvier à août 2023 : indicateurs de service qui distinguent le vainqueur du perdant, et effet de la surface.">
+  <meta name="author" content="Antonin CAVORY--DUPUIS">
   <meta name="theme-color" content="#0e2747">
   <link rel="canonical" href="https://dakarioo.github.io/Analyse_du_service_ATP/">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Analyse du service ATP">
   <meta property="og:title" content="Analyse du service ATP">
-  <meta property="og:description" content="Sur 2 075 matchs, le vainqueur gagne plus de points derrière sa première balle dans 81,8 % des cas. En passer davantage ne départage presque personne.">
+  <meta property="og:description" content="Dans 81,8 % des matchs étudiés, le vainqueur gagne une plus grande part des points sur sa première balle que le perdant. Étude de 2 075 matchs.">
   <meta property="og:url" content="https://dakarioo.github.io/Analyse_du_service_ATP/">
   <meta property="og:image" content="https://dakarioo.github.io/Analyse_du_service_ATP/images/partage.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Court de tennis vu de dessus, rempli d’un point par match : les points jaunes dépassent largement le filet.">
+  <meta property="og:image:alt" content="Barre horizontale en deux segments : sur les points gagnés sur première balle, le vainqueur fait mieux dans 81,8 % des matchs, il ne fait pas mieux dans 18,2 %.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/icone-180.png">
@@ -40,11 +40,11 @@
       </a>
       <nav aria-label="Sections">
         <ul>
-          <li><a href="#question">Question</a></li>
+          <li><a href="#presentation">Présentation</a></li>
           <li><a href="#donnees">Données</a></li>
-          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#methodologie">Méthodologie</a></li>
           <li><a href="#resultats">Résultats</a></li>
-          <li><a href="#analyse">Analyse</a></li>
+          <li><a href="#enseignements">Enseignements</a></li>
           <li><a href="#projet">Projet</a></li>
           <li><a href="#auteur">Auteur</a></li>
         </ul>
@@ -55,54 +55,65 @@
   <main id="contenu">
     <section class="accueil" id="accueil" aria-labelledby="titre">
       <div class="cadre">
-        <div class="entete">
-          <h1 id="titre">Analyse du service ATP</h1>
-          <div class="chapo">
-            <p>On dit qu’un match de tennis se gagne au service. Sur <span data-v="matches.kept">2 075</span> matchs du circuit ATP joués de janvier à août 2023, tout dépend de ce qu’on appelle bien servir.</p>
-            <p class="liens"><a href="#resultats">Lire les résultats</a> <a href="https://github.com/Dakarioo/Analyse_du_service_ATP">Voir le code et les données</a></p>
-          </div>
-        </div>
+        <h1 id="titre">Analyse du service ATP</h1>
+        <p class="chapo">Étude statistique de <span data-v="matches.kept">2 075</span> matchs du circuit ATP, joués de janvier à août 2023. Elle mesure quels indicateurs de service distinguent le vainqueur du perdant, et si la surface modifie ce constat.</p>
+        <p class="liens"><a href="#resultats">Consulter les résultats</a> <a href="https://github.com/Dakarioo/Analyse_du_service_ATP">Dépôt GitHub</a></p>
 
-        <div class="terrain">
-          <fieldset class="choix" id="choix-indicateur">
-            <legend>Le vainqueur a-t-il fait mieux que le perdant ?</legend>
-            <label><input type="radio" name="indicateur" value="first_serve_win" checked><span>Points gagnés sur 1re balle</span></label>
-            <label><input type="radio" name="indicateur" value="second_serve_win"><span>Points gagnés sur 2e balle</span></label>
-            <label><input type="radio" name="indicateur" value="bp_saved_rate"><span>Balles de break sauvées</span></label>
-            <label><input type="radio" name="indicateur" value="ace_rate"><span>Taux d’aces</span></label>
-            <label><input type="radio" name="indicateur" value="df_rate"><span>Moins de doubles fautes</span></label>
-            <label><input type="radio" name="indicateur" value="first_serve_in"><span>1res balles réussies</span></label>
-          </fieldset>
-
-          <div class="lecture" aria-live="polite">
-            <p class="chiffre" id="lecture-part"><span data-v="indicators.first_serve_win.better">81,8 %</span></p>
-            <p id="lecture-detail">Le vainqueur fait mieux dans <span data-v="indicators.first_serve_win.better_count">1 697</span> matchs sur <span data-v="indicators.first_serve_win.comparable">2 075</span>.</p>
-          </div>
-
-          <figure class="court" id="court">
-            <p class="etat">Cette visualisation s’affiche avec JavaScript. Les mêmes valeurs figurent dans les tableaux de la section Résultats.</p>
-            <figcaption>
-              <span class="cle cle-oui">Le vainqueur a fait mieux</span>
-              <span class="cle cle-non">Il a fait moins bien, ou aussi bien</span>
-              <span class="note">Un point, un match. Le filet marque 50 % : si l’indicateur ne disait rien du résultat, les points jaunes s’arrêteraient là.</span>
-            </figcaption>
+        <div class="principal">
+          <figure class="verdict" aria-labelledby="question-principale">
+            <h2 id="question-principale">Le vainqueur a-t-il fait mieux que le perdant ?</h2>
+            <div aria-live="polite">
+              <p class="indicateur">Indicateur : <strong id="indicateur-choisi">Points gagnés sur 1re balle</strong></p>
+              <div class="cle-principale">
+                <p class="chiffre" id="part-oui" data-v="indicators.first_serve_win.better">81,8 %</p>
+                <p class="explication">Le vainqueur fait mieux dans <span id="nombre-oui" data-v="indicators.first_serve_win.better_count">1 697</span> matchs sur <span id="nombre-total" data-v="indicators.first_serve_win.comparable">2 075</span>.</p>
+              </div>
+            </div>
+            <div class="barre-parts">
+              <p class="repere" aria-hidden="true">50 %</p>
+              <svg role="img" aria-label="Barre en deux segments : à gauche, la part des matchs où le vainqueur fait mieux ; à droite, la part des matchs où il ne fait pas mieux.">
+                <rect id="segment-oui" class="oui" width="81.8%" height="100%"/>
+                <rect id="segment-non" class="non" x="81.8%" width="18.2%" height="100%"/>
+                <line x1="50%" x2="50%" y1="0" y2="100%"/>
+                <text id="texte-oui" class="sur-oui" x="0" dx="16" y="50%" dy=".36em">81,8 %</text>
+                <text id="texte-non" class="sur-non" x="99%" dx="-4" y="50%" dy=".36em" text-anchor="end">18,2 %</text>
+              </svg>
+            </div>
+            <ul class="legende-principale">
+              <li class="groupe-oui"><strong>Le vainqueur fait mieux</strong> <span><span id="legende-oui" data-v="indicators.first_serve_win.better_count">1 697</span> matchs</span></li>
+              <li class="groupe-non"><strong>Le vainqueur ne fait pas mieux</strong> <span><span id="legende-non" data-v="indicators.first_serve_win.not_better_count">378</span> matchs, égalités comprises</span></li>
+            </ul>
+            <figcaption>À 50 %, l’indicateur ne distinguerait pas le vainqueur du perdant. <span id="precision"></span></figcaption>
           </figure>
+
+          <fieldset class="choix" id="choix-indicateur" disabled>
+            <legend>Choisir un indicateur</legend>
+            <label><input type="radio" name="indicateur" value="first_serve_win" autocomplete="off" checked><span>Points gagnés sur 1re balle</span> <span class="part" data-v="indicators.first_serve_win.better">81,8 %</span></label>
+            <label><input type="radio" name="indicateur" value="second_serve_win" autocomplete="off"><span>Points gagnés sur 2e balle</span> <span class="part" data-v="indicators.second_serve_win.better">76,6 %</span></label>
+            <label><input type="radio" name="indicateur" value="bp_saved_rate" autocomplete="off"><span>Balles de break sauvées</span> <span class="part" data-v="indicators.bp_saved_rate.better">68,3 %</span></label>
+            <label><input type="radio" name="indicateur" value="ace_rate" autocomplete="off"><span>Taux d’aces</span> <span class="part" data-v="indicators.ace_rate.better">63,0 %</span></label>
+            <label><input type="radio" name="indicateur" value="df_rate" autocomplete="off"><span>Taux de doubles fautes</span> <span class="part" data-v="indicators.df_rate.better">56,7 %</span></label>
+            <label><input type="radio" name="indicateur" value="first_serve_in" autocomplete="off"><span>1res balles réussies</span> <span class="part" data-v="indicators.first_serve_in.better">56,2 %</span></label>
+            <p>Part des matchs où le vainqueur fait mieux.</p>
+          </fieldset>
         </div>
       </div>
     </section>
 
-    <section class="bande" id="question" aria-labelledby="titre-question">
+    <section class="bande" id="presentation" aria-labelledby="titre-presentation">
       <div class="cadre deux-colonnes">
-        <h2 id="titre-question">Bien servir, mais selon quelle mesure ?</h2>
+        <h2 id="titre-presentation">Présentation du projet</h2>
         <div class="texte">
+          <h3>Contexte</h3>
+          <p>Un match de tennis produit plusieurs statistiques de service. Elles n’ont pas la même échelle : environ 7 % pour le taux d’aces, environ 70 % pour les points gagnés sur première balle. Comparer des écarts bruts ne permet donc pas d’identifier les indicateurs les plus déterminants.</p>
+          <h3>Problématique</h3>
           <p class="question">Quels indicateurs de service différencient réellement les vainqueurs des perdants, et leur importance dépend-elle de la surface ?</p>
-          <p>Un match de tennis produit plusieurs statistiques de service, et elles ne vivent pas à la même échelle : autour de 7 % pour les aces, autour de 70 % pour les points gagnés sur première balle. Comparer des écarts bruts ne suffit donc pas à dire laquelle compte le plus.</p>
-          <p>L’étude ajoute une mesure commune : la part des matchs où le vainqueur fait strictement mieux que le perdant. À 50 %, l’indicateur ne distingue rien. Plus il s’en éloigne, plus il sépare les deux joueurs.</p>
-          <p>Trois questions en découlent :</p>
+          <h3>Objectifs</h3>
           <ul>
-            <li>le service est-il plus décisif sur gazon que sur dur ou sur terre battue ?</li>
-            <li>explique-t-il les victoires du joueur le moins bien classé ?</li>
-            <li>peut-on le résumer en un seul score lisible ?</li>
+            <li>Classer six indicateurs de service selon leur capacité à distinguer le vainqueur du perdant.</li>
+            <li>Vérifier si ce classement varie entre le gazon, le dur et la terre battue.</li>
+            <li>Mesurer l’écart au service lorsque le joueur le moins bien classé l’emporte.</li>
+            <li>Construire un score synthétique et le comparer à une mesure plus simple.</li>
           </ul>
         </div>
       </div>
@@ -110,14 +121,14 @@
 
     <section class="bande" id="donnees" aria-labelledby="titre-donnees">
       <div class="cadre deux-colonnes">
-        <h2 id="titre-donnees">Huit mois de circuit, pas une saison entière</h2>
+        <h2 id="titre-donnees">Données</h2>
         <div class="texte">
-          <p>Les données viennent du jeu <a href="https://www.kaggle.com/datasets/warcoder/atp-tennis-rankings-results-and-stats1968-2023">ATP Tennis Rankings, Results, and Stats</a> publié sur Kaggle, qui reprend la base tennis_atp constituée par Jeff Sackmann. Elles sont diffusées sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>.</p>
-          <p>Le fichier 2023 contient une ligne par match du circuit principal en simple : surface, classements et statistiques de service des deux joueurs. Il s’arrête au tournoi de Winston-Salem, commencé le 21 août. L’US Open et tout l’automne n’y figurent pas.</p>
+          <p>Les données proviennent du jeu <a href="https://www.kaggle.com/datasets/warcoder/atp-tennis-rankings-results-and-stats1968-2023">ATP Tennis Rankings, Results, and Stats</a>, publié sur Kaggle à partir de la base tennis_atp de Jeff Sackmann, sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>.</p>
+          <p>Le fichier 2023 contient une ligne par match du circuit principal en simple : surface, classements et statistiques de service des deux joueurs. Il s’arrête au tournoi de Winston-Salem, commencé le 21 août. L’US Open et les tournois d’automne n’y figurent pas.</p>
 
           <figure class="graphique" id="g-calendrier">
             <figcaption>
-              <h3>Le fichier 2023 s’arrête fin août</h3>
+              <h3>Couverture du fichier 2023</h3>
               <p>Nombre de matchs selon le mois de début du tournoi, avant nettoyage</p>
             </figcaption>
             <div class="trace" data-hauteur="calendrier"><p class="etat">Ce graphique s’affiche avec JavaScript. Les valeurs figurent dans le tableau ci-dessous.</p></div>
@@ -153,23 +164,23 @@
             </tbody>
           </table>
 
-          <p>Les matchs retenus se répartissent entre dur (<span data-v="matches.by_surface.Hard">921</span>), terre battue (<span data-v="matches.by_surface.Clay">832</span>) et gazon (<span data-v="matches.by_surface.Grass">322</span>). Le gazon repose sur moins de matchs : ses pourcentages sont plus sensibles au hasard.</p>
+          <p>Les matchs retenus se répartissent entre dur (<span data-v="matches.by_surface.Hard">921</span>), terre battue (<span data-v="matches.by_surface.Clay">832</span>) et gazon (<span data-v="matches.by_surface.Grass">322</span>). Les résultats sur gazon portent sur un effectif plus réduit et sont donc moins précis.</p>
           <p>Une disqualification, codée « Def. » à Lyon, échappe au filtre des matchs interrompus. L’écarter déplacerait quelques pourcentages de 0,1 point au plus.</p>
         </div>
       </div>
     </section>
 
-    <section class="bande" id="methode" aria-labelledby="titre-methode">
+    <section class="bande" id="methodologie" aria-labelledby="titre-methodologie">
       <div class="cadre deux-colonnes">
-        <h2 id="titre-methode">Des taux, une mesure commune, aucun modèle</h2>
+        <h2 id="titre-methodologie">Méthodologie</h2>
         <div class="texte">
-          <p>L’analyse tient dans un notebook Python et repose sur des statistiques descriptives. Rien n’y est prédit.</p>
+          <p>L’analyse est réalisée dans un notebook Python. Elle repose sur des statistiques descriptives et n’utilise aucun modèle prédictif.</p>
           <ol class="etapes">
-            <li><strong>Nettoyer.</strong> Écarter les matchs sans statistiques et ceux qui se terminent par un abandon : leur vainqueur n’a pas gagné grâce à son service.</li>
-            <li><strong>Ramener à des taux.</strong> Un match en cinq sets produit mécaniquement plus d’aces. Six taux par joueur remplacent les valeurs brutes.</li>
-            <li><strong>Comparer.</strong> Moyenne des vainqueurs, moyenne des perdants, puis part des matchs où le vainqueur fait mieux.</li>
-            <li><strong>Croiser.</strong> Refaire la comparaison par surface, puis selon que le vainqueur était le mieux ou le moins bien classé.</li>
-            <li><strong>Résumer.</strong> Combiner quatre taux standardisés dans un Serve Score, un indicateur propre à ce projet.</li>
+            <li><strong>Nettoyage.</strong> Les matchs sans statistiques de service et les matchs interrompus sont écartés : un abandon ne renseigne pas sur la qualité du service.</li>
+            <li><strong>Calcul des taux.</strong> Six taux par joueur et par match remplacent les valeurs brutes, qui dépendent de la durée de la rencontre.</li>
+            <li><strong>Comparaison.</strong> Pour chaque indicateur, l’étude calcule la moyenne des vainqueurs, celle des perdants, puis la part des matchs où le vainqueur obtient une valeur strictement meilleure.</li>
+            <li><strong>Segmentation.</strong> La comparaison est répétée par surface, puis selon le classement du vainqueur.</li>
+            <li><strong>Score synthétique.</strong> Quatre taux standardisés sont combinés dans un Serve Score, indicateur propre à ce projet.</li>
           </ol>
 
           <div class="defile">
@@ -190,7 +201,7 @@
           <div class="formule">
             <h3>Serve Score</h3>
             <p>0,4 × points gagnés sur 1re balle + 0,3 × points gagnés sur 2e balle + 0,2 × taux d’aces − 0,1 × taux de doubles fautes</p>
-            <p class="precision">Chaque taux est d’abord exprimé en écarts-types par rapport à la moyenne de tous les joueurs. Les poids sont choisis, pas optimisés.</p>
+            <p class="precision">Chaque taux est standardisé : il est exprimé en écarts-types par rapport à la moyenne de tous les joueurs. Les poids ont été fixés a priori, sans optimisation.</p>
           </div>
         </div>
       </div>
@@ -198,14 +209,14 @@
 
     <section class="bande" id="resultats" aria-labelledby="titre-resultats">
       <div class="cadre">
-        <h2 id="titre-resultats">Ce que montrent les <span data-v="matches.kept">2 075</span> matchs</h2>
+        <h2 id="titre-resultats">Principaux résultats</h2>
 
         <article class="resultat">
           <div class="texte">
-            <h3>L’écart se creuse derrière la balle, pas dans sa réussite</h3>
-            <p>Les vainqueurs servent mieux sur les six indicateurs. L’écart dépasse <span data-v="indicators.first_serve_win.gap" data-arrondi="bas">10</span> points sur première comme sur seconde balle, et atteint <span data-v="indicators.bp_saved_rate.gap">15,5</span> points sur les balles de break.</p>
-            <p>La proportion de premières balles réussies, elle, ne varie que de <span data-v="indicators.first_serve_in.gap">1,6</span> point.</p>
-            <p><span data-v="no_break_point_faced.winners">176</span> vainqueurs n’ont concédé aucune balle de break de tout le match, contre <span data-v="no_break_point_faced.losers">3</span> perdants.</p>
+            <h3>Des écarts marqués sur l’efficacité, faibles sur la régularité</h3>
+            <p>Les vainqueurs obtiennent de meilleures moyennes sur les six indicateurs. L’écart dépasse <span data-v="indicators.first_serve_win.gap" data-arrondi="bas">10</span> points sur première et sur deuxième balle, et atteint <span data-v="indicators.bp_saved_rate.gap">15,5</span> points sur les balles de break sauvées.</p>
+            <p>Pour la proportion de premières balles réussies, il se limite à <span data-v="indicators.first_serve_in.gap">1,6</span> point.</p>
+            <p><span data-v="no_break_point_faced.winners">176</span> vainqueurs n’ont concédé aucune balle de break pendant le match, contre <span data-v="no_break_point_faced.losers">3</span> perdants.</p>
           </div>
           <figure class="graphique" id="g-ecarts">
             <figcaption>
@@ -235,9 +246,9 @@
 
         <article class="resultat">
           <div class="texte">
-            <h3>La hiérarchie tient sur les trois surfaces</h3>
-            <p>Première balle, deuxième balle, balles de break, aces : les quatre premiers indicateurs se classent dans le même ordre sur gazon, sur dur et sur terre battue.</p>
-            <p>Le vainqueur gagne plus de points derrière sa première balle dans environ <span data-v="indicators.first_serve_win.better" data-arrondi="proche">82</span> % des matchs partout. L’idée d’un service plus décisif sur gazon ne se vérifie pas ici.</p>
+            <h3>Un classement stable sur les trois surfaces</h3>
+            <p>Les quatre premiers indicateurs se classent dans le même ordre sur gazon, sur dur et sur terre battue : première balle, deuxième balle, balles de break, aces.</p>
+            <p>Le vainqueur gagne plus de points derrière sa première balle dans environ <span data-v="indicators.first_serve_win.better" data-arrondi="proche">82</span> % des matchs sur chaque surface. Ces données ne montrent pas de service plus déterminant sur gazon.</p>
           </div>
           <figure class="graphique" id="g-surfaces">
             <figcaption>
@@ -267,9 +278,9 @@
 
         <article class="resultat">
           <div class="texte">
-            <h3>La surface change surtout ce que le service rapporte</h3>
+            <h3>La surface modifie le niveau du service</h3>
             <p>Le taux d’aces passe de <span data-v="surface_level.Grass.ace_rate">9,4 %</span> sur gazon à <span data-v="surface_level.Clay.ace_rate">5,3 %</span> sur terre battue, et les jeux de service tenus de <span data-v="surface_level.Grass.service_games_held">83,1 %</span> à <span data-v="surface_level.Clay.service_games_held">76,1 %</span>.</p>
-            <p>Le gazon favorise donc le serveur, mais il favorise les deux joueurs à la fois. Il ne les départage pas davantage.</p>
+            <p>Le gazon favorise le serveur, mais cet avantage profite aux deux joueurs. Il ne distingue pas davantage le vainqueur du perdant.</p>
           </div>
           <figure class="graphique" id="g-niveau">
             <figcaption>
@@ -295,9 +306,9 @@
 
         <article class="resultat">
           <div class="texte">
-            <h3>Un score unique retrouve le vainqueur dans <span data-v="score.accuracy" data-arrondi="proche">88</span> % des matchs</h3>
-            <p>Sous la diagonale, le vainqueur a le meilleur Serve Score : <span data-v="score.right">1 825</span> matchs. De l’autre côté, le perdant a mieux servi et a perdu quand même : <span data-v="score.wrong">250</span> matchs.</p>
-            <p>Un calcul plus simple fait mieux. Le seul pourcentage de points gagnés au service désigne le vainqueur dans <span data-v="score.serve_points_won_accuracy">91,5 %</span> des matchs. L’intérêt du score est de montrer d’où vient la qualité du service, pas de battre cette référence.</p>
+            <h3>Le Serve Score désigne le vainqueur dans <span data-v="score.accuracy" data-arrondi="proche">88</span> % des matchs</h3>
+            <p>Sous la diagonale, le vainqueur a le meilleur Serve Score : <span data-v="score.right">1 825</span> matchs. Au-dessus, le perdant obtient le meilleur score : <span data-v="score.wrong">250</span> matchs.</p>
+            <p>Une mesure plus simple est plus performante : le pourcentage de points gagnés au service désigne le vainqueur dans <span data-v="score.serve_points_won_accuracy">91,5 %</span> des matchs. Le score sert à décomposer la qualité du service, pas à remplacer cette référence.</p>
           </div>
           <figure class="graphique" id="g-score">
             <figcaption>
@@ -327,9 +338,9 @@
 
         <article class="resultat">
           <div class="texte">
-            <h3>Dans les surprises, l’écart au service se resserre</h3>
-            <p>Le moins bien classé gagne <span data-v="upsets.share">36,5 %</span> des matchs. Une place d’écart suffit pour compter comme une surprise.</p>
-            <p>Il ne sert pas mieux qu’un favori qui gagne. C’est surtout le favori battu qui résiste : l’écart sur première balle passe de <span data-v="upsets.favourite.gap">11,2</span> à <span data-v="upsets.upset.gap">8,0</span> points.</p>
+            <h3>Un écart réduit lorsque le moins bien classé gagne</h3>
+            <p>Le moins bien classé gagne <span data-v="upsets.share">36,5 %</span> des matchs. Une seule place d’écart au classement suffit pour entrer dans cette catégorie.</p>
+            <p>Son efficacité au service est proche de celle d’un favori vainqueur. L’écart sur première balle passe de <span data-v="upsets.favourite.gap">11,2</span> à <span data-v="upsets.upset.gap">8,0</span> points, surtout parce que le favori battu conserve un bon rendement.</p>
           </div>
           <figure class="graphique" id="g-surprises">
             <figcaption>
@@ -355,9 +366,9 @@
 
         <article class="resultat">
           <div class="texte">
-            <h3>Les plus grands servent plus d’aces</h3>
+            <h3>Le taux d’aces augmente avec la taille</h3>
             <p>Sur <span data-v="height.players">118</span> joueurs ayant au moins dix matchs, la corrélation entre la taille et le taux d’aces est de <span data-v="height.r">0,67</span>. Dix centimètres de plus correspondent à environ <span data-v="height.points_per_10cm">3,8</span> points de taux d’aces.</p>
-            <p>Cela aide à faire des aces. Pour gagner, on l’a vu, l’ace n’est pas l’indicateur qui sépare le mieux les joueurs.</p>
+            <p>Ce lien porte sur les aces, pas sur la victoire : le taux d’aces n’est que le quatrième indicateur pour distinguer le vainqueur.</p>
           </div>
           <figure class="graphique" id="g-taille">
             <figcaption>
@@ -385,24 +396,24 @@
       </div>
     </section>
 
-    <section class="bande" id="analyse" aria-labelledby="titre-analyse">
+    <section class="bande" id="enseignements" aria-labelledby="titre-enseignements">
       <div class="cadre deux-colonnes">
-        <h2 id="titre-analyse">Ce qu’on peut en retenir, et ce qu’on ne peut pas dire</h2>
+        <h2 id="titre-enseignements">Enseignements et limites</h2>
         <div class="texte">
-          <h3>La qualité avant la quantité</h3>
-          <p>Passer plus de premières balles que son adversaire ne coïncide avec la victoire que dans <span data-v="indicators.first_serve_in.better">56,2 %</span> des matchs. En tirer plus de points, dans <span data-v="indicators.first_serve_win.better">81,8 %</span>. Pour suivre un joueur, le rendement derrière la première balle en dit plus que son pourcentage de réussite.</p>
+          <h3>L’efficacité prime sur la régularité</h3>
+          <p>Le vainqueur passe une plus grande proportion de premières balles que le perdant dans <span data-v="indicators.first_serve_in.better">56,2 %</span> des matchs seulement. Il gagne une plus grande part des points sur première balle dans <span data-v="indicators.first_serve_win.better">81,8 %</span>. Pour évaluer un serveur, le rendement est donc plus informatif que le taux de réussite.</p>
 
-          <h3>L’ace se voit plus qu’il ne départage</h3>
-          <p>Sur terre battue, l’écart d’aces entre vainqueur et perdant tombe à <span data-v="indicators.ace_rate.by_surface.Clay.gap">1,6</span> point, mais l’écart sur première balle y reste de <span data-v="indicators.first_serve_win.by_surface.Clay.gap">10,4</span> points. La première balle continue donc de peser même quand elle fait plus rarement le point à elle seule.</p>
+          <h3>L’ace n’explique qu’une partie de l’efficacité</h3>
+          <p>Sur terre battue, l’écart de taux d’aces entre vainqueur et perdant est de <span data-v="indicators.ace_rate.by_surface.Clay.gap">1,6</span> point, contre <span data-v="indicators.ace_rate.by_surface.Hard.gap">3,2</span> sur dur. L’écart de points gagnés sur première balle y reste pourtant de <span data-v="indicators.first_serve_win.by_surface.Clay.gap">10,4</span> points.</p>
 
-          <h3>Une surprise ne s’explique pas d’abord au service</h3>
-          <p>Le moins bien classé qui gagne obtient <span data-v="upsets.upset.winner">75,9 %</span> des points derrière sa première balle, contre <span data-v="upsets.favourite.winner">76,9 %</span> pour un favori vainqueur. Le retour ou les points importants pèsent peut-être davantage. C’est une hypothèse : le projet ne la teste pas.</p>
+          <h3>Le service explique peu les victoires du moins bien classé</h3>
+          <p>Le joueur moins bien classé qui l’emporte gagne <span data-v="upsets.upset.winner">75,9 %</span> des points sur sa première balle, contre <span data-v="upsets.favourite.winner">76,9 %</span> pour un favori vainqueur. Le retour ou les points importants pourraient jouer un rôle plus grand. Cette hypothèse n’est pas testée ici.</p>
 
-          <h3>Les limites à garder en tête</h3>
+          <h3>Limites</h3>
           <ul>
-            <li>Une association n’est pas une cause. Les points gagnés au service dépendent aussi du retour adverse, et gagner davantage de points sur son service est déjà une façon de gagner le match.</li>
-            <li>Huit mois de 2023 et le seul circuit principal ne disent rien des autres saisons ni des autres niveaux.</li>
-            <li>Le Serve Score est évalué sur les matchs qui ont servi à le construire. Il décrit, il ne prévoit pas.</li>
+            <li>L’étude mesure des associations, pas des relations de cause à effet. Les points gagnés au service dépendent aussi du retour adverse et contribuent directement au résultat du match.</li>
+            <li>Elle couvre huit mois de 2023 et le circuit principal uniquement. Ses résultats ne se généralisent pas à d’autres saisons ou à d’autres niveaux.</li>
+            <li>Le Serve Score est évalué sur les matchs qui ont servi à le construire. Il décrit les données, il ne constitue pas une prévision.</li>
           </ul>
         </div>
       </div>
@@ -410,9 +421,9 @@
 
     <section class="bande" id="projet" aria-labelledby="titre-projet">
       <div class="cadre deux-colonnes">
-        <h2 id="titre-projet">Refaire l’analyse chez soi</h2>
+        <h2 id="titre-projet">Projet et reproductibilité</h2>
         <div class="texte">
-          <p>Le notebook, les deux fichiers de données et les figures sont dans le dépôt. Quatre commandes suffisent pour tout rejouer.</p>
+          <p>Le notebook, les deux fichiers de données et les figures sont disponibles dans le dépôt. Les commandes suivantes permettent de reproduire l’analyse.</p>
           <pre tabindex="0" role="region" aria-label="Commandes d’installation"><code>git clone https://github.com/Dakarioo/Analyse_du_service_ATP.git
 cd Analyse_du_service_ATP
 pip install -r requirements.txt
@@ -420,12 +431,12 @@ jupyter lab notebooks/analyse_atp.ipynb</code></pre>
           <dl class="fiche">
             <div><dt>Analyse</dt><dd>Python, pandas, NumPy, Matplotlib, Jupyter</dd></div>
             <div><dt>Site</dt><dd>HTML, CSS et JavaScript, sans bibliothèque</dd></div>
-            <div><dt>Contrôle</dt><dd>À chaque publication, GitHub Actions rejoue le notebook et vérifie que les chiffres de cette page correspondent aux données.</dd></div>
+            <div><dt>Contrôle</dt><dd>À chaque publication, GitHub Actions réexécute le notebook et vérifie que les chiffres de cette page correspondent aux données.</dd></div>
           </dl>
           <ul class="acces">
             <li><a href="https://github.com/Dakarioo/Analyse_du_service_ATP/blob/main/notebooks/analyse_atp.ipynb">Lire le notebook</a></li>
             <li><a href="https://github.com/Dakarioo/Analyse_du_service_ATP/tree/main/data">Consulter les données</a></li>
-            <li><a href="https://github.com/Dakarioo/Analyse_du_service_ATP/tree/main/images">Voir les figures d’origine</a></li>
+            <li><a href="https://github.com/Dakarioo/Analyse_du_service_ATP/tree/main/images">Voir les figures</a></li>
             <li><a href="https://github.com/Dakarioo/Analyse_du_service_ATP">Ouvrir le dépôt</a></li>
           </ul>
         </div>
@@ -434,12 +445,14 @@ jupyter lab notebooks/analyse_atp.ipynb</code></pre>
 
     <section class="bande" id="auteur" aria-labelledby="titre-auteur">
       <div class="cadre deux-colonnes">
-        <h2 id="titre-auteur">Antonin Cavory-Dupuis</h2>
+        <h2 id="titre-auteur">Auteur</h2>
         <div class="texte">
-          <p>Auteur de cette étude, de la question de départ à l’interprétation des résultats.</p>
-          <p>Deux autres projets publics portent sur la donnée : <a href="https://dakarioo.github.io/Scalpel/">Scalpel</a>, un diagnostic local de la qualité des fichiers, et <a href="https://dakarioo.github.io/Vigie/">Vigie</a>, un logiciel de surveillance des sources de données.</p>
+          <h3 class="nom-auteur">Antonin CAVORY--DUPUIS</h3>
+          <p>Conception de l’étude, traitement des données, analyse et visualisation.</p>
+          <p>Autres projets publics consacrés aux données : <a href="https://dakarioo.github.io/Scalpel/">Scalpel</a>, diagnostic local de la qualité des fichiers, et <a href="https://dakarioo.github.io/Vigie/">Vigie</a>, surveillance des sources de données.</p>
           <ul class="acces">
             <li><a href="https://github.com/Dakarioo">Profil GitHub</a></li>
+            <li><a href="https://github.com/Dakarioo/Analyse_du_service_ATP">Dépôt du projet</a></li>
           </ul>
         </div>
       </div>
@@ -448,6 +461,7 @@ jupyter lab notebooks/analyse_atp.ipynb</code></pre>
 
   <footer class="pied">
     <div class="cadre">
+      <p>Étude réalisée par <span class="insecable">Antonin CAVORY--DUPUIS</span>.</p>
       <p>Données : Jeff Sackmann (tennis_atp), via <a href="https://www.kaggle.com/datasets/warcoder/atp-tennis-rankings-results-and-stats1968-2023">Kaggle</a>, licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a>. Les valeurs dérivées publiées ici suivent la même licence.</p>
       <p>Projet indépendant, sans lien avec l’ATP. Site hébergé par GitHub Pages, sans cookie ni mesure d’audience.</p>
     </div>

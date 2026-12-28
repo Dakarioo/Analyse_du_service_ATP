@@ -6,7 +6,6 @@
 const css = getComputedStyle(document.documentElement);
 const color = (name) => css.getPropertyValue(`--${name}`).trim();
 const FONT = "Archivo, Arial, sans-serif";
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const LABELS = {
   first_serve_win: "Points gagnés sur 1re balle",
@@ -60,7 +59,7 @@ function showTooltip(x, y, title, ...lines) {
 const hideTooltip = () => tooltip.classList.remove("visible");
 
 /* Rend un nuage de points lisible au survol, au toucher et aux flèches du clavier.
-   chart = { count, position(i) -> [x, y] | null, describe(i) -> [titre, ...lignes], mark(i) } */
+   chart = { count, position(i) -> [x, y], describe(i) -> [titre, ...lignes], mark(i) } */
 function explorable(node, getChart) {
   let current = -1;
 
@@ -80,9 +79,8 @@ function explorable(node, getChart) {
     const px = event.clientX - box.left, py = event.clientY - box.top;
     let best = -1, bestDistance = 24 ** 2;
     for (let i = 0; i < chart.count; i++) {
-      const point = chart.position(i);
-      if (!point) continue;
-      const distance = (point[0] - px) ** 2 + (point[1] - py) ** 2;
+      const [x, y] = chart.position(i);
+      const distance = (x - px) ** 2 + (y - py) ** 2;
       if (distance < bestDistance) { bestDistance = distance; best = i; }
     }
     return best;
@@ -100,10 +98,9 @@ function explorable(node, getChart) {
     const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const { count, position } = getChart();
-    let index = current < 0 && step < 0 ? 0 : current;
-    do { index = (index + step + count) % count; } while (!position(index));
-    select(index);
+    const { count } = getChart();
+    const from = current < 0 && step < 0 ? 0 : current;
+    select((from + step + count) % count);
   });
   addEventListener("scroll", () => { if (current >= 0) select(-1); }, { passive: true });
 }
@@ -146,171 +143,36 @@ function hoverRow(root, x, y, width, height, title, ...lines) {
   root.append(zone);
 }
 
-/* ---------- Le court ---------- */
+/* ---------- Visuel principal ---------- */
 
-const LENGTH = 23.77, WIDTH = 10.97; // Dimensions réglementaires en mètres
-const COLUMNS = 68, ROWS = 32;       // Une case par match, le filet tombe entre deux colonnes
+// La page contient déjà l’état initial : le script ne fait que changer d’indicateur
+function setupMainVisual(results) {
+  const choice = document.getElementById("choix-indicateur");
+  const node = (id) => document.getElementById(id);
 
-function drawCourt(results, matches) {
-  const figure = document.getElementById("court");
-  const canvas = document.createElement("canvas");
-  canvas.tabIndex = 0;
-  canvas.setAttribute("role", "img");
-  figure.querySelector(".etat").replaceWith(canvas);
+  function update() {
+    const key = choice.querySelector("input:checked").value;
+    const r = results.indicators[key];
+    node("indicateur-choisi").textContent = LABELS[key];
+    node("part-oui").textContent = pct(r.better);
+    node("nombre-oui").textContent = num(r.better_count);
+    node("nombre-total").textContent = num(r.comparable);
+    node("segment-oui").setAttribute("width", `${r.better}%`);
+    node("segment-non").setAttribute("x", `${r.better}%`);
+    node("segment-non").setAttribute("width", `${r.not_better}%`);
+    node("texte-oui").textContent = pct(r.better);
+    node("texte-non").textContent = pct(r.not_better);
+    node("legende-oui").textContent = num(r.better_count);
+    node("legende-non").textContent = num(r.not_better_count);
 
-  const count = matches.rows.length;
-  const state = { indicator: "first_serve_win", from: null, to: null, progress: 1, selected: -1 };
-  let context, w, h, portrait, mx, my, frame;
-
-  /* Place les matchs : d’abord ceux où le vainqueur fait mieux, puis les autres.
-     L’ensemble est centré, pour que le filet partage toujours les matchs comparables en deux moitiés. */
-  function arrange(indicator) {
-    const flag = matches.indicators.indexOf(indicator);
-    const yes = [], no = [];
-    matches.rows.forEach((row, i) => { (row[3][flag] === "1" ? yes : row[3][flag] === "0" ? no : []).push(i); });
-    const places = new Array(count).fill(null);
-    const offset = Math.floor((COLUMNS * ROWS - yes.length - no.length) / 2);
-    [...yes, ...no].forEach((match, rank) => {
-      const cell = rank + offset;
-      places[match] = { u: (Math.floor(cell / ROWS) + .5) / COLUMNS, v: (cell % ROWS + .5) / ROWS, yes: rank < yes.length };
-    });
-    return places;
+    const excluded = results.matches.kept - r.comparable;
+    node("precision").textContent = key === "df_rate" ? "Pour cet indicateur, faire mieux signifie avoir le taux le plus bas."
+      : excluded ? `${num(excluded)} matchs ne sont pas comparables : au moins un joueur n’a concédé aucune balle de break.` : "";
   }
 
-  const toPixels = (u, v) => (portrait
-    ? [mx + v * w, my + (1 - u) * h]
-    : [mx + u * w, my + v * h]);
-
-  function strokeCourt() {
-    const segment = (u1, v1, u2, v2) => {
-      context.beginPath();
-      context.moveTo(...toPixels(u1, v1));
-      context.lineTo(...toPixels(u2, v2));
-      context.stroke();
-    };
-    const alley = 4 / ROWS, service = 18 / COLUMNS, mark = .2 / LENGTH;
-    context.strokeStyle = "rgba(255,255,255,.8)";
-    context.lineWidth = 1.5;
-    context.strokeRect(mx, my, w, h);
-    segment(0, alley, 1, alley);
-    segment(0, 1 - alley, 1, 1 - alley);
-    segment(.5 - service, alley, .5 - service, 1 - alley);
-    segment(.5 + service, alley, .5 + service, 1 - alley);
-    segment(.5 - service, .5, .5 + service, .5);
-    segment(0, .5, mark, .5);
-    segment(1, .5, 1 - mark, .5);
-
-    // Le filet dépasse des lignes de côté, comme les poteaux
-    const post = 11 / (portrait ? w : h);
-    context.strokeStyle = "#fff";
-    context.lineWidth = 3;
-    segment(.5, -post, .5, 1 + post);
-  }
-
-  function pointAt(i) {
-    const a = state.from?.[i], b = state.to[i];
-    if (!a && !b) return null;
-    const t = state.progress;
-    const start = a ?? b, end = b ?? a;
-    const [x, y] = toPixels(start.u + (end.u - start.u) * t, start.v + (end.v - start.v) * t);
-    const alpha = a && b ? 1 : b ? t : 1 - t;
-    return { x, y, alpha, yes: t < .5 ? start.yes : end.yes };
-  }
-
-  function paint() {
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = color("court");
-    context.fillRect(mx, my, w, h);
-    strokeCourt();
-    const radius = Math.max(1.3, (portrait ? w / ROWS : w / COLUMNS) * .31);
-    for (const yes of [false, true]) {
-      context.fillStyle = color(yes ? "balle" : "balle-pale");
-      for (let i = 0; i < count; i++) {
-        const p = pointAt(i);
-        if (!p || p.yes !== yes || p.alpha <= 0) continue;
-        context.globalAlpha = p.alpha * (yes ? 1 : .8);
-        context.beginPath();
-        context.arc(p.x, p.y, radius, 0, 7);
-        context.fill();
-      }
-    }
-    context.globalAlpha = 1;
-    if (state.selected >= 0) {
-      const p = pointAt(state.selected);
-      context.strokeStyle = "#fff";
-      context.lineWidth = 2.5;
-      context.beginPath();
-      context.arc(p.x, p.y, radius + 4, 0, 7);
-      context.stroke();
-    }
-    context.fillStyle = "#fff";
-    context.font = `600 14px ${FONT}`;
-    context.textBaseline = "middle";
-    context.textAlign = portrait ? "left" : "center";
-    if (portrait) context.fillText("50\u00a0%", mx + w + 16, my + h / 2);
-    else context.fillText("50\u00a0%", mx + w / 2, 8);
-  }
-
-  function animate(duration) {
-    cancelAnimationFrame(frame);
-    if (reducedMotion.matches || !duration) { state.progress = 1; return paint(); }
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      state.progress = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-      paint();
-      if (t < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-  }
-
-  function describeCourt() {
-    const r = results.indicators[state.indicator];
-    document.getElementById("lecture-part").textContent = pct(r.better);
-    const missing = count - r.comparable;
-    document.getElementById("lecture-detail").textContent =
-      `Le vainqueur fait mieux dans ${num(r.better_count)} matchs sur ${num(r.comparable)}.` +
-      (missing ? ` Dans ${num(missing)} autres, au moins un joueur n’a concédé aucune balle de break.` : "");
-    canvas.setAttribute("aria-label",
-      `Court de tennis rempli d’un point par match. ${LABELS[state.indicator]} : le vainqueur fait mieux dans ` +
-      `${pct(r.better)} des matchs. Flèches du clavier pour parcourir les matchs.`);
-  }
-
-  document.getElementById("choix-indicateur").addEventListener("change", (event) => {
-    state.indicator = event.target.value;
-    state.from = state.to;
-    state.to = arrange(state.indicator);
-    state.selected = -1;
-    describeCourt();
-    animate(800);
-  });
-
-  explorable(canvas, () => ({
-    count,
-    position: (i) => { const p = state.to[i] && pointAt(i); return p ? [p.x, p.y] : null; },
-    mark: (i) => { state.selected = i; paint(); },
-    describe: (i) => {
-      const [tournament, winner, loser, , values] = matches.rows[i];
-      const k = matches.indicators.indexOf(state.indicator) * 2;
-      return [`${matches.players[winner]} bat ${matches.players[loser]}`, matches.tournaments[tournament],
-        `${LABELS[state.indicator]} : ${pct(values[k])} contre ${pct(values[k + 1])}`];
-    },
-  }));
-
-  // Le formulaire peut avoir été restauré par le navigateur sur un autre choix
-  state.indicator = document.querySelector("#choix-indicateur input:checked")?.value ?? state.indicator;
-  state.to = arrange(state.indicator);
-  describeCourt();
-  onWidth(figure, (width) => {
-    portrait = width < 560;
-    // Autour du court : la place des poteaux et du libellé du filet
-    mx = portrait ? 12 : 1;
-    my = portrait ? 2 : 32;
-    w = portrait ? Math.min(width, 380) - mx - 60 : width - 2 * mx;
-    h = portrait ? w * LENGTH / WIDTH : w * WIDTH / LENGTH;
-    context = sizeCanvas(canvas, width, h + 2 * my);
-    paint();
-  });
+  choice.addEventListener("change", update);
+  choice.disabled = false;
+  update();
 }
 
 /* ---------- Graphiques des sections ---------- */
@@ -459,8 +321,8 @@ function drawScore(matches) {
     const radius = side < 400 ? 2.2 : 3;
     for (const row of matches.rows) {
       context.beginPath();
-      context.arc(x(row[5]), y(row[6]), radius, 0, 7);
-      if (row[7]) { context.fillStyle = color("vainqueur"); context.globalAlpha = .45; context.fill(); }
+      context.arc(x(row[3]), y(row[4]), radius, 0, 7);
+      if (row[5]) { context.fillStyle = color("vainqueur"); context.globalAlpha = .45; context.fill(); }
       else { context.strokeStyle = color("perdant"); context.lineWidth = 1.5; context.globalAlpha = 1; context.stroke(); }
     }
     context.globalAlpha = 1;
@@ -469,16 +331,16 @@ function drawScore(matches) {
     context.beginPath(); context.moveTo(x(-limit), y(-limit)); context.lineTo(x(limit), y(limit)); context.stroke();
     if (selected >= 0) {
       context.lineWidth = 2.5;
-      context.beginPath(); context.arc(x(matches.rows[selected][5]), y(matches.rows[selected][6]), radius + 4, 0, 7); context.stroke();
+      context.beginPath(); context.arc(x(matches.rows[selected][3]), y(matches.rows[selected][4]), radius + 4, 0, 7); context.stroke();
     }
   }
 
   explorable(canvas, () => ({
     count: matches.rows.length,
-    position: (i) => [x(matches.rows[i][5]), y(matches.rows[i][6])],
+    position: (i) => [x(matches.rows[i][3]), y(matches.rows[i][4])],
     mark: (i) => { selected = i; paint(); },
     describe: (i) => {
-      const [tournament, winner, loser, , , winnerScore, loserScore] = matches.rows[i];
+      const [tournament, winner, loser, winnerScore, loserScore] = matches.rows[i];
       return [`${matches.players[winner]} bat ${matches.players[loser]}`, matches.tournaments[tournament],
         `Serve Score : ${num(winnerScore, 2)} contre ${num(loserScore, 2)}`];
     },
@@ -536,12 +398,6 @@ async function load(name) {
   return response.json();
 }
 
-function reportMissing(selector, where) {
-  document.querySelectorAll(selector).forEach((node) => {
-    node.textContent = `Les données de ce graphique n’ont pas pu être chargées. Les valeurs restent lisibles ${where}.`;
-  });
-}
-
 function highlightNavigation() {
   const links = new Map([...document.querySelectorAll(".barre nav a")].map((a) => [a.hash.slice(1), a]));
   const nav = document.querySelector(".barre nav");
@@ -558,9 +414,10 @@ function highlightNavigation() {
 async function start() {
   document.body.append(tooltip);
   highlightNavigation();
-  await document.fonts.ready;
   try {
     const results = await load("results.json");
+    setupMainVisual(results);
+    await document.fonts.ready;
     drawCalendar(results);
     drawGaps("g-ecarts", Object.entries(results.indicators).map(([key, r]) => ({ name: LABELS[key], ...r })), {
       domain: [0, 100], ticks: [0, 25, 50, 75, 100],
@@ -577,12 +434,15 @@ async function start() {
     });
     drawHeight(results);
     const matches = await load("matches.json");
-    drawCourt(results, matches);
     drawScore(matches);
   } catch (error) {
     console.error(error);
-    reportMissing(".trace .etat", "dans le tableau ci-dessous");
-    reportMissing(".court .etat", "dans les tableaux de la section Résultats");
+    if (document.getElementById("choix-indicateur").disabled) {
+      document.getElementById("precision").textContent = "Les données n’ont pas pu être chargées : le changement d’indicateur est indisponible.";
+    }
+    document.querySelectorAll(".trace .etat").forEach((node) => {
+      node.textContent = "Les données de ce graphique n’ont pas pu être chargées. Les valeurs restent lisibles dans le tableau ci-dessous.";
+    });
   }
 }
 

@@ -1,6 +1,16 @@
 # Rapport de mise en ligne
 
-Refonte du dépôt et publication du site, le 28 décembre 2026.
+Refonte du dépôt et publication du site, le 28 décembre 2026. Les sections suivantes décrivent la première publication. La révision qui l'a suivie est résumée ici.
+
+## Révision du 28 décembre 2026
+
+- **Nom de l'auteur** : Antonin CAVORY--DUPUIS, corrigé dans le README, la balise `author`, la section Auteur et ce rapport, puis ajouté au pied de page. Un test contrôle cette graphie.
+- **Visuel principal** : le nuage de 2 075 points est remplacé par une barre horizontale à deux segments, avec la question, l'indicateur, le chiffre clé, les effectifs et une légende. Le contraste entre les deux groupes passe de 1,7 à 3,6. L'état initial est lisible sans JavaScript.
+- **Textes** : titres de section descriptifs et formulations plus précises, sur le site comme dans le README.
+- **Données du site** : `matches.json` passe de 192 à 54 Ko, les champs propres à l'ancien visuel étant supprimés.
+- **Tests** : 20 contrôles, contre 17 auparavant.
+
+## Première publication
 
 | Élément | État vérifié |
 | --- | --- |
@@ -68,7 +78,7 @@ L'audit axe-core est automatique. Il ne remplace pas un essai avec un lecteur d'
 
 ## Commits
 
-Auteur et committer de chaque commit : Antonin Cavory-Dupuis, avec l'adresse noreply GitHub du compte Dakarioo. Aucun trailer.
+Un seul auteur et committer, Antonin CAVORY--DUPUIS, avec l'adresse noreply GitHub du compte Dakarioo. Aucun trailer. Les commits listés ci-dessous portent une ancienne graphie du nom, à un seul tiret : l'historique publié n'est pas réécrit.
 
 | Commit | Message |
 | --- | --- |

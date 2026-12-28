@@ -85,6 +85,8 @@ def compare(df, indicator):
         "gap": pct(winner.mean() - loser.mean()),
         "better": pct(better.mean()),
         "better_count": int(better.sum()),
+        "not_better": pct(1 - better.mean()),
+        "not_better_count": int((better == 0).sum()),
         "comparable": int(better.notna().sum()),
     }
 
@@ -187,23 +189,15 @@ def build_results():
 
 
 def build_match_list(df):
-    """Un enregistrement compact par match, pour les graphiques où chaque point est un match."""
+    """Un enregistrement compact par match, pour le nuage de points du Serve Score."""
     names = pd.concat([df["winner_name"], df["loser_name"]]).unique().tolist()
     tournaments = df["tourney_name"].unique().tolist()
     name_index = {n: i for i, n in enumerate(names)}
     tournament_index = {t: i for i, t in enumerate(tournaments)}
-    better = {name: winner_is_better(df, name) for name in INDICATORS}
-
-    rows = []
-    for i, m in df.iterrows():
-        # Un caractère par indicateur : 1 vainqueur meilleur, 0 sinon, x comparaison impossible.
-        flags = "".join("x" if np.isnan(better[n][i]) else str(int(better[n][i])) for n in INDICATORS)
-        values = [None if np.isnan(m[f"{side}_{n}"]) else pct(m[f"{side}_{n}"])
-                  for n in INDICATORS for side in ("w", "l")]
-        rows.append([tournament_index[m["tourney_name"]], name_index[m["winner_name"]], name_index[m["loser_name"]],
-                     flags, values, round(float(m["w_score"]), 2) + 0.0,
-                     round(float(m["l_score"]), 2) + 0.0, int(m["score_right"])])
-    return {"indicators": INDICATORS, "tournaments": tournaments, "players": names, "rows": rows}
+    rows = [[tournament_index[m.tourney_name], name_index[m.winner_name], name_index[m.loser_name],
+             round(float(m.w_score), 2) + 0.0, round(float(m.l_score), 2) + 0.0, int(m.score_right)]
+            for m in df.itertuples()]
+    return {"tournaments": tournaments, "players": names, "rows": rows}
 
 
 def serialise(results, matches):

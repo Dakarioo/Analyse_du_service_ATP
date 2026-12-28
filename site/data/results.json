@@ -43,6 +43,8 @@
       "gap": 10.1,
       "better": 81.8,
       "better_count": 1697,
+      "not_better": 18.2,
+      "not_better_count": 378,
       "comparable": 2075,
       "by_surface": {
         "Grass": {
@@ -51,6 +53,8 @@
           "gap": 9.6,
           "better": 82.6,
           "better_count": 266,
+          "not_better": 17.4,
+          "not_better_count": 56,
           "comparable": 322
         },
         "Hard": {
@@ -59,6 +63,8 @@
           "gap": 9.9,
           "better": 81.7,
           "better_count": 752,
+          "not_better": 18.3,
+          "not_better_count": 169,
           "comparable": 921
         },
         "Clay": {
@@ -67,6 +73,8 @@
           "gap": 10.4,
           "better": 81.6,
           "better_count": 679,
+          "not_better": 18.4,
+          "not_better_count": 153,
           "comparable": 832
         }
       }
@@ -77,6 +85,8 @@
       "gap": 10.3,
       "better": 76.6,
       "better_count": 1590,
+      "not_better": 23.4,
+      "not_better_count": 485,
       "comparable": 2075,
       "by_surface": {
         "Grass": {
@@ -85,6 +95,8 @@
           "gap": 8.8,
           "better": 73.3,
           "better_count": 236,
+          "not_better": 26.7,
+          "not_better_count": 86,
           "comparable": 322
         },
         "Hard": {
@@ -93,6 +105,8 @@
           "gap": 10.9,
           "better": 77.5,
           "better_count": 714,
+          "not_better": 22.5,
+          "not_better_count": 207,
           "comparable": 921
         },
         "Clay": {
@@ -101,6 +115,8 @@
           "gap": 10.3,
           "better": 76.9,
           "better_count": 640,
+          "not_better": 23.1,
+          "not_better_count": 192,
           "comparable": 832
         }
       }
@@ -111,6 +127,8 @@
       "gap": 15.5,
       "better": 68.3,
       "better_count": 1295,
+      "not_better": 31.7,
+      "not_better_count": 602,
       "comparable": 1897,
       "by_surface": {
         "Grass": {
@@ -119,6 +137,8 @@
           "gap": 14.7,
           "better": 70.5,
           "better_count": 210,
+          "not_better": 29.5,
+          "not_better_count": 88,
           "comparable": 298
         },
         "Hard": {
@@ -127,6 +147,8 @@
           "gap": 16.6,
           "better": 68.9,
           "better_count": 564,
+          "not_better": 31.1,
+          "not_better_count": 254,
           "comparable": 818
         },
         "Clay": {
@@ -135,6 +157,8 @@
           "gap": 14.8,
           "better": 66.7,
           "better_count": 521,
+          "not_better": 33.3,
+          "not_better_count": 260,
           "comparable": 781
         }
       }
@@ -145,6 +169,8 @@
       "gap": 2.5,
       "better": 63.0,
       "better_count": 1307,
+      "not_better": 37.0,
+      "not_better_count": 768,
       "comparable": 2075,
       "by_surface": {
         "Grass": {
@@ -153,6 +179,8 @@
           "gap": 2.8,
           "better": 61.8,
           "better_count": 199,
+          "not_better": 38.2,
+          "not_better_count": 123,
           "comparable": 322
         },
         "Hard": {
@@ -161,6 +189,8 @@
           "gap": 3.2,
           "better": 65.9,
           "better_count": 607,
+          "not_better": 34.1,
+          "not_better_count": 314,
           "comparable": 921
         },
         "Clay": {
@@ -169,6 +199,8 @@
           "gap": 1.6,
           "better": 60.2,
           "better_count": 501,
+          "not_better": 39.8,
+          "not_better_count": 331,
           "comparable": 832
         }
       }
@@ -179,6 +211,8 @@
       "gap": -0.8,
       "better": 56.7,
       "better_count": 1176,
+      "not_better": 43.3,
+      "not_better_count": 899,
       "comparable": 2075,
       "by_surface": {
         "Grass": {
@@ -187,6 +221,8 @@
           "gap": -0.3,
           "better": 52.5,
           "better_count": 169,
+          "not_better": 47.5,
+          "not_better_count": 153,
           "comparable": 322
         },
         "Hard": {
@@ -195,6 +231,8 @@
           "gap": -0.9,
           "better": 56.4,
           "better_count": 519,
+          "not_better": 43.6,
+          "not_better_count": 402,
           "comparable": 921
         },
         "Clay": {
@@ -203,6 +241,8 @@
           "gap": -1.0,
           "better": 58.7,
           "better_count": 488,
+          "not_better": 41.3,
+          "not_better_count": 344,
           "comparable": 832
         }
       }
@@ -213,6 +253,8 @@
       "gap": 1.6,
       "better": 56.2,
       "better_count": 1166,
+      "not_better": 43.8,
+      "not_better_count": 909,
       "comparable": 2075,
       "by_surface": {
         "Grass": {
@@ -221,6 +263,8 @@
           "gap": 1.2,
           "better": 55.9,
           "better_count": 180,
+          "not_better": 44.1,
+          "not_better_count": 142,
           "comparable": 322
         },
         "Hard": {
@@ -229,6 +273,8 @@
           "gap": 1.7,
           "better": 56.7,
           "better_count": 522,
+          "not_better": 43.3,
+          "not_better_count": 399,
           "comparable": 921
         },
         "Clay": {
@@ -237,6 +283,8 @@
           "gap": 1.6,
           "better": 55.8,
           "better_count": 464,
+          "not_better": 44.2,
+          "not_better_count": 368,
           "comparable": 832
         }
       }
