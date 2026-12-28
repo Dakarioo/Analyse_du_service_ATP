@@ -1,0 +1,1038 @@
+{
+  "period": {
+    "first_tournament": "20230102",
+    "last_tournament": "20230821",
+    "matches_by_month": [
+      287,
+      436,
+      190,
+      332,
+      276,
+      170,
+      394,
+      157,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "matches": {
+    "total": 2242,
+    "without_stats": 113,
+    "without_stats_davis_cup": 96,
+    "incomplete": 54,
+    "kept": 2075,
+    "kept_share": 92.6,
+    "by_surface": {
+      "Grass": 322,
+      "Hard": 921,
+      "Clay": 832
+    }
+  },
+  "players": 289,
+  "no_break_point_faced": {
+    "winners": 176,
+    "winners_share": 8.5,
+    "losers": 3
+  },
+  "indicators": {
+    "first_serve_win": {
+      "winner": 76.6,
+      "loser": 66.5,
+      "gap": 10.1,
+      "better": 81.8,
+      "better_count": 1697,
+      "comparable": 2075,
+      "by_surface": {
+        "Grass": {
+          "winner": 78.7,
+          "loser": 69.1,
+          "gap": 9.6,
+          "better": 82.6,
+          "better_count": 266,
+          "comparable": 322
+        },
+        "Hard": {
+          "winner": 77.8,
+          "loser": 67.9,
+          "gap": 9.9,
+          "better": 81.7,
+          "better_count": 752,
+          "comparable": 921
+        },
+        "Clay": {
+          "winner": 74.3,
+          "loser": 63.9,
+          "gap": 10.4,
+          "better": 81.6,
+          "better_count": 679,
+          "comparable": 832
+        }
+      }
+    },
+    "second_serve_win": {
+      "winner": 56.5,
+      "loser": 46.1,
+      "gap": 10.3,
+      "better": 76.6,
+      "better_count": 1590,
+      "comparable": 2075,
+      "by_surface": {
+        "Grass": {
+          "winner": 56.5,
+          "loser": 47.8,
+          "gap": 8.8,
+          "better": 73.3,
+          "better_count": 236,
+          "comparable": 322
+        },
+        "Hard": {
+          "winner": 57.0,
+          "loser": 46.1,
+          "gap": 10.9,
+          "better": 77.5,
+          "better_count": 714,
+          "comparable": 921
+        },
+        "Clay": {
+          "winner": 55.9,
+          "loser": 45.6,
+          "gap": 10.3,
+          "better": 76.9,
+          "better_count": 640,
+          "comparable": 832
+        }
+      }
+    },
+    "bp_saved_rate": {
+      "winner": 67.5,
+      "loser": 52.0,
+      "gap": 15.5,
+      "better": 68.3,
+      "better_count": 1295,
+      "comparable": 1897,
+      "by_surface": {
+        "Grass": {
+          "winner": 71.0,
+          "loser": 56.3,
+          "gap": 14.7,
+          "better": 70.5,
+          "better_count": 210,
+          "comparable": 298
+        },
+        "Hard": {
+          "winner": 68.8,
+          "loser": 52.3,
+          "gap": 16.6,
+          "better": 68.9,
+          "better_count": 564,
+          "comparable": 818
+        },
+        "Clay": {
+          "winner": 64.9,
+          "loser": 50.1,
+          "gap": 14.8,
+          "better": 66.7,
+          "better_count": 521,
+          "comparable": 781
+        }
+      }
+    },
+    "ace_rate": {
+      "winner": 8.7,
+      "loser": 6.2,
+      "gap": 2.5,
+      "better": 63.0,
+      "better_count": 1307,
+      "comparable": 2075,
+      "by_surface": {
+        "Grass": {
+          "winner": 10.8,
+          "loser": 7.9,
+          "gap": 2.8,
+          "better": 61.8,
+          "better_count": 199,
+          "comparable": 322
+        },
+        "Hard": {
+          "winner": 10.3,
+          "loser": 7.1,
+          "gap": 3.2,
+          "better": 65.9,
+          "better_count": 607,
+          "comparable": 921
+        },
+        "Clay": {
+          "winner": 6.1,
+          "loser": 4.5,
+          "gap": 1.6,
+          "better": 60.2,
+          "better_count": 501,
+          "comparable": 832
+        }
+      }
+    },
+    "df_rate": {
+      "winner": 3.2,
+      "loser": 4.0,
+      "gap": -0.8,
+      "better": 56.7,
+      "better_count": 1176,
+      "comparable": 2075,
+      "by_surface": {
+        "Grass": {
+          "winner": 3.8,
+          "loser": 4.1,
+          "gap": -0.3,
+          "better": 52.5,
+          "better_count": 169,
+          "comparable": 322
+        },
+        "Hard": {
+          "winner": 3.2,
+          "loser": 4.1,
+          "gap": -0.9,
+          "better": 56.4,
+          "better_count": 519,
+          "comparable": 921
+        },
+        "Clay": {
+          "winner": 2.9,
+          "loser": 3.9,
+          "gap": -1.0,
+          "better": 58.7,
+          "better_count": 488,
+          "comparable": 832
+        }
+      }
+    },
+    "first_serve_in": {
+      "winner": 63.1,
+      "loser": 61.5,
+      "gap": 1.6,
+      "better": 56.2,
+      "better_count": 1166,
+      "comparable": 2075,
+      "by_surface": {
+        "Grass": {
+          "winner": 63.2,
+          "loser": 62.0,
+          "gap": 1.2,
+          "better": 55.9,
+          "better_count": 180,
+          "comparable": 322
+        },
+        "Hard": {
+          "winner": 62.8,
+          "loser": 61.2,
+          "gap": 1.7,
+          "better": 56.7,
+          "better_count": 522,
+          "comparable": 921
+        },
+        "Clay": {
+          "winner": 63.3,
+          "loser": 61.7,
+          "gap": 1.6,
+          "better": 55.8,
+          "better_count": 464,
+          "comparable": 832
+        }
+      }
+    }
+  },
+  "surface_level": {
+    "Grass": {
+      "ace_rate": 9.4,
+      "first_serve_win": 73.9,
+      "service_games_held": 83.1
+    },
+    "Hard": {
+      "ace_rate": 8.7,
+      "first_serve_win": 72.9,
+      "service_games_held": 80.8
+    },
+    "Clay": {
+      "ace_rate": 5.3,
+      "first_serve_win": 69.1,
+      "service_games_held": 76.1
+    }
+  },
+  "score": {
+    "accuracy": 88.0,
+    "right": 1825,
+    "wrong": 250,
+    "by_surface": {
+      "Grass": 87.3,
+      "Hard": 87.9,
+      "Clay": 88.2
+    },
+    "serve_points_won_accuracy": 91.5
+  },
+  "upsets": {
+    "ranked_matches": 2063,
+    "share": 36.5,
+    "favourite": {
+      "matches": 1309,
+      "winner": 76.9,
+      "loser": 65.7,
+      "gap": 11.2,
+      "score_accuracy": 91.3
+    },
+    "upset": {
+      "matches": 754,
+      "winner": 75.9,
+      "loser": 67.9,
+      "gap": 8.0,
+      "score_accuracy": 82.0
+    }
+  },
+  "height": {
+    "players": 118,
+    "r": 0.67,
+    "points_per_10cm": 3.8,
+    "trend": [
+      [
+        170,
+        1.08
+      ],
+      [
+        206,
+        14.6
+      ]
+    ],
+    "bands": {
+      "180 et moins": {
+        "players": 19,
+        "ace_rate": 5.1
+      },
+      "181 à 185": {
+        "players": 48,
+        "ace_rate": 5.8
+      },
+      "186 à 190": {
+        "players": 17,
+        "ace_rate": 7.8
+      },
+      "191 à 195": {
+        "players": 17,
+        "ace_rate": 8.8
+      },
+      "plus de 195": {
+        "players": 17,
+        "ace_rate": 12.3
+      }
+    },
+    "points": [
+      [
+        "Diego Schwartzman",
+        170,
+        1.8,
+        26
+      ],
+      [
+        "Sebastian Baez",
+        170,
+        2.6,
+        45
+      ],
+      [
+        "Yoshihito Nishioka",
+        170,
+        2.6,
+        27
+      ],
+      [
+        "Radu Albot",
+        175,
+        3.2,
+        17
+      ],
+      [
+        "Daniel Evans",
+        175,
+        5.4,
+        31
+      ],
+      [
+        "Alex Molcan",
+        178,
+        3.5,
+        28
+      ],
+      [
+        "Fabio Fognini",
+        178,
+        3.7,
+        17
+      ],
+      [
+        "Corentin Moutet",
+        178,
+        4.0,
+        19
+      ],
+      [
+        "Mackenzie Mcdonald",
+        178,
+        6.7,
+        43
+      ],
+      [
+        "Jason Kubler",
+        178,
+        8.4,
+        25
+      ],
+      [
+        "Hugo Dellien",
+        180,
+        2.3,
+        16
+      ],
+      [
+        "Federico Coria",
+        180,
+        3.0,
+        17
+      ],
+      [
+        "Dusan Lajovic",
+        180,
+        3.4,
+        33
+      ],
+      [
+        "Constant Lestienne",
+        180,
+        5.0,
+        19
+      ],
+      [
+        "David Goffin",
+        180,
+        5.4,
+        20
+      ],
+      [
+        "Dominik Koepfer",
+        180,
+        6.7,
+        11
+      ],
+      [
+        "Marcos Giron",
+        180,
+        6.7,
+        39
+      ],
+      [
+        "Soon Woo Kwon",
+        180,
+        9.2,
+        10
+      ],
+      [
+        "Yosuke Watanuki",
+        180,
+        13.0,
+        13
+      ],
+      [
+        "Jaume Munar",
+        183,
+        2.7,
+        29
+      ],
+      [
+        "Roberto Carballes Baena",
+        183,
+        3.0,
+        33
+      ],
+      [
+        "Mikael Ymer",
+        183,
+        3.6,
+        23
+      ],
+      [
+        "Alejandro Davidovich Fokina",
+        183,
+        3.7,
+        46
+      ],
+      [
+        "Liam Broady",
+        183,
+        4.0,
+        13
+      ],
+      [
+        "Juan Manuel Cerundolo",
+        183,
+        4.1,
+        15
+      ],
+      [
+        "Alex De Minaur",
+        183,
+        4.2,
+        51
+      ],
+      [
+        "Roberto Bautista Agut",
+        183,
+        4.5,
+        32
+      ],
+      [
+        "Alexandre Muller",
+        183,
+        4.5,
+        17
+      ],
+      [
+        "Yibing Wu",
+        183,
+        5.2,
+        24
+      ],
+      [
+        "Gregoire Barrere",
+        183,
+        5.3,
+        37
+      ],
+      [
+        "Elias Ymer",
+        183,
+        5.4,
+        10
+      ],
+      [
+        "Miomir Kecmanovic",
+        183,
+        5.4,
+        42
+      ],
+      [
+        "Matteo Arnaldi",
+        183,
+        5.7,
+        19
+      ],
+      [
+        "Casper Ruud",
+        183,
+        6.0,
+        46
+      ],
+      [
+        "Adrian Mannarino",
+        183,
+        6.1,
+        45
+      ],
+      [
+        "Christopher Oconnell",
+        183,
+        7.8,
+        31
+      ],
+      [
+        "Thiago Monteiro",
+        183,
+        7.9,
+        24
+      ],
+      [
+        "Facundo Bagnis",
+        183,
+        8.0,
+        10
+      ],
+      [
+        "Stan Wawrinka",
+        183,
+        9.1,
+        34
+      ],
+      [
+        "J J Wolf",
+        183,
+        10.0,
+        41
+      ],
+      [
+        "Jordan Thompson",
+        183,
+        10.8,
+        33
+      ],
+      [
+        "Pedro Martinez",
+        185,
+        1.4,
+        16
+      ],
+      [
+        "Bernabe Zapata Miralles",
+        185,
+        2.4,
+        34
+      ],
+      [
+        "Joao Sousa",
+        185,
+        2.8,
+        10
+      ],
+      [
+        "Guido Pella",
+        185,
+        3.4,
+        21
+      ],
+      [
+        "Nuno Borges",
+        185,
+        3.7,
+        17
+      ],
+      [
+        "Francisco Cerundolo",
+        185,
+        3.7,
+        49
+      ],
+      [
+        "Cristian Garin",
+        185,
+        4.8,
+        28
+      ],
+      [
+        "Marco Cecchinato",
+        185,
+        5.0,
+        24
+      ],
+      [
+        "Emilio Gomez",
+        185,
+        5.1,
+        10
+      ],
+      [
+        "Juan Pablo Varillas",
+        185,
+        5.3,
+        25
+      ],
+      [
+        "Carlos Alcaraz",
+        185,
+        5.3,
+        58
+      ],
+      [
+        "Filip Krajinovic",
+        185,
+        5.5,
+        15
+      ],
+      [
+        "Lorenzo Musetti",
+        185,
+        5.5,
+        48
+      ],
+      [
+        "Richard Gasquet",
+        185,
+        6.0,
+        34
+      ],
+      [
+        "Holger Rune",
+        185,
+        6.2,
+        47
+      ],
+      [
+        "Dominic Thiem",
+        185,
+        6.6,
+        28
+      ],
+      [
+        "Jiri Lehecka",
+        185,
+        6.9,
+        45
+      ],
+      [
+        "Roman Safiullin",
+        185,
+        6.9,
+        23
+      ],
+      [
+        "Pedro Cachin",
+        185,
+        7.0,
+        34
+      ],
+      [
+        "Aslan Karatsev",
+        185,
+        7.0,
+        26
+      ],
+      [
+        "Arthur Fils",
+        185,
+        7.3,
+        23
+      ],
+      [
+        "Tommy Paul",
+        185,
+        7.7,
+        49
+      ],
+      [
+        "Benjamin Bonzi",
+        185,
+        8.2,
+        25
+      ],
+      [
+        "Brandon Nakashima",
+        185,
+        8.7,
+        28
+      ],
+      [
+        "Denis Shapovalov",
+        185,
+        9.8,
+        26
+      ],
+      [
+        "Max Purcell",
+        185,
+        9.9,
+        21
+      ],
+      [
+        "Albert Ramos",
+        188,
+        3.3,
+        33
+      ],
+      [
+        "Marton Fucsovics",
+        188,
+        5.1,
+        30
+      ],
+      [
+        "Cameron Norrie",
+        188,
+        5.8,
+        46
+      ],
+      [
+        "Botic Van De Zandschulp",
+        188,
+        6.4,
+        30
+      ],
+      [
+        "Borna Coric",
+        188,
+        6.4,
+        37
+      ],
+      [
+        "Emil Ruusuvuori",
+        188,
+        6.8,
+        42
+      ],
+      [
+        "Laslo Djere",
+        188,
+        7.2,
+        44
+      ],
+      [
+        "Novak Djokovic",
+        188,
+        7.7,
+        42
+      ],
+      [
+        "Jannik Sinner",
+        188,
+        7.7,
+        51
+      ],
+      [
+        "Michael Mmoh",
+        188,
+        7.8,
+        19
+      ],
+      [
+        "Ugo Humbert",
+        188,
+        8.9,
+        31
+      ],
+      [
+        "Andrey Rublev",
+        188,
+        9.5,
+        57
+      ],
+      [
+        "Grigor Dimitrov",
+        188,
+        10.2,
+        39
+      ],
+      [
+        "Tallon Griekspoor",
+        188,
+        10.7,
+        41
+      ],
+      [
+        "Frances Tiafoe",
+        188,
+        11.0,
+        45
+      ],
+      [
+        "Aleksandar Vukic",
+        188,
+        12.5,
+        22
+      ],
+      [
+        "Andy Murray",
+        190,
+        5.3,
+        23
+      ],
+      [
+        "Taro Daniel",
+        191,
+        4.3,
+        21
+      ],
+      [
+        "Pavel Kotov",
+        191,
+        5.1,
+        17
+      ],
+      [
+        "Sebastian Ofner",
+        191,
+        5.5,
+        12
+      ],
+      [
+        "Lorenzo Sonego",
+        191,
+        6.8,
+        41
+      ],
+      [
+        "Daniel Altmaier",
+        191,
+        7.1,
+        27
+      ],
+      [
+        "Daniel Elahi Galan",
+        191,
+        7.5,
+        24
+      ],
+      [
+        "Jack Draper",
+        191,
+        11.6,
+        16
+      ],
+      [
+        "Quentin Halys",
+        191,
+        16.2,
+        29
+      ],
+      [
+        "Ilya Ivashka",
+        193,
+        5.2,
+        25
+      ],
+      [
+        "Yannick Hanfmann",
+        193,
+        6.6,
+        34
+      ],
+      [
+        "Zhizhen Zhang",
+        193,
+        7.0,
+        26
+      ],
+      [
+        "Gael Monfils",
+        193,
+        9.2,
+        15
+      ],
+      [
+        "Stefanos Tsitsipas",
+        193,
+        9.3,
+        52
+      ],
+      [
+        "Felix Auger Aliassime",
+        193,
+        10.9,
+        28
+      ],
+      [
+        "Jan Lennard Struff",
+        193,
+        11.5,
+        26
+      ],
+      [
+        "Taylor Fritz",
+        193,
+        11.5,
+        63
+      ],
+      [
+        "Lloyd Harris",
+        193,
+        13.6,
+        14
+      ],
+      [
+        "Tomas Martin Etcheverry",
+        196,
+        7.9,
+        41
+      ],
+      [
+        "Marc Andrea Huesler",
+        196,
+        9.8,
+        29
+      ],
+      [
+        "Sebastian Korda",
+        196,
+        10.5,
+        24
+      ],
+      [
+        "Alexei Popyrin",
+        196,
+        11.3,
+        35
+      ],
+      [
+        "Arthur Rinderknech",
+        196,
+        11.4,
+        25
+      ],
+      [
+        "Oscar Otte",
+        196,
+        11.5,
+        18
+      ],
+      [
+        "Matteo Berrettini",
+        196,
+        12.1,
+        19
+      ],
+      [
+        "Thanasi Kokkinakis",
+        196,
+        13.0,
+        26
+      ],
+      [
+        "Alexander Bublik",
+        196,
+        14.7,
+        34
+      ],
+      [
+        "Hubert Hurkacz",
+        196,
+        16.3,
+        49
+      ],
+      [
+        "Karen Khachanov",
+        198,
+        8.8,
+        33
+      ],
+      [
+        "Daniil Medvedev",
+        198,
+        9.0,
+        58
+      ],
+      [
+        "Alexander Zverev",
+        198,
+        10.0,
+        55
+      ],
+      [
+        "Nicolas Jarry",
+        198,
+        10.0,
+        39
+      ],
+      [
+        "Maxime Cressy",
+        198,
+        17.0,
+        29
+      ],
+      [
+        "Christopher Eubanks",
+        201,
+        13.3,
+        34
+      ],
+      [
+        "John Isner",
+        206,
+        22.7,
+        21
+      ]
+    ]
+  }
+}
