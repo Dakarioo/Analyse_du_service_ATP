@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives complètes du jeu de données (environ 290 Mo) : l'analyse n'utilise que ces deux fichiers
+data/*
+!data/atp_matches_2023.csv
+!data/atp_players.csv
