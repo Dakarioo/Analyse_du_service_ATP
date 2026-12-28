@@ -1,123 +1,101 @@
-# 🎾 ATP Serve Impact Analysis
+# Analyse du service ATP
 
-Analyse des **2 242 matchs ATP en simple de la saison 2023** pour mesurer le poids réel du service dans la victoire.
+Étude statistique du service sur 2 075 matchs du circuit ATP joués de janvier à août 2023 : ce qui distingue le vainqueur du perdant, et ce que la surface y change.
 
-Au tennis, on dit souvent qu'un match « se gagne au service ». Ce projet vérifie cette idée avec les statistiques officielles des matchs : quels aspects du service séparent vraiment le vainqueur du perdant, et la réponse change-t-elle entre le gazon, le dur et la terre battue ?
+**Site de présentation : [dakarioo.github.io/Analyse_du_service_ATP](https://dakarioo.github.io/Analyse_du_service_ATP/)**
 
-## ❓ Question principale
+[![Court de tennis rempli d'un point par match : les points jaunes, où le vainqueur a fait mieux, dépassent largement le filet](site/images/partage.png)](https://dakarioo.github.io/Analyse_du_service_ATP/)
 
-> **Quels indicateurs de service différencient réellement les vainqueurs des perdants, et leur importance dépend-elle de la surface ?**
+## Question étudiée
 
-## 📊 Résultats clés
+> Quels indicateurs de service différencient réellement les vainqueurs des perdants, et leur importance dépend-elle de la surface ?
 
-|  |  |
+Les statistiques de service n'ont pas la même échelle : environ 7 % pour les aces, environ 70 % pour les points gagnés sur première balle. Pour les comparer, l'étude mesure la part des matchs où le vainqueur fait strictement mieux que le perdant. À 50 %, l'indicateur ne distingue rien.
+
+## Résultats principaux
+
+| Indicateur | Vainqueur | Perdant | Le vainqueur fait mieux dans |
+| --- | ---: | ---: | ---: |
+| Points gagnés sur 1re balle | 76,6 % | 66,5 % | **81,8 %** des matchs |
+| Points gagnés sur 2e balle | 56,5 % | 46,1 % | 76,6 % |
+| Balles de break sauvées | 67,5 % | 52,0 % | 68,3 % |
+| Taux d'aces | 8,7 % | 6,2 % | 63,0 % |
+| Taux de doubles fautes | 3,2 % | 4,0 % | 56,7 % |
+| 1res balles réussies | 63,1 % | 61,5 % | 56,2 % |
+
+- **Le rendement compte plus que la réussite.** Gagner le point derrière sa première balle sépare nettement les deux joueurs. En passer davantage, presque pas.
+- **La surface change le niveau, pas la hiérarchie.** Le taux d'aces va de 9,4 % sur gazon à 5,3 % sur terre battue, mais les quatre premiers indicateurs gardent le même ordre partout.
+- **Les surprises se lisent peu au service.** Quand le moins bien classé gagne (36,5 % des matchs), l'écart sur première balle passe de 11,2 à 8,0 points.
+- **Un score composite retrouve le vainqueur dans 88,0 % des matchs.** Le simple pourcentage de points gagnés au service fait mieux : 91,5 %.
+- **La taille aide à faire des aces** : corrélation de 0,67 sur 118 joueurs ayant au moins dix matchs.
+
+![Part des matchs où le vainqueur fait mieux que le perdant, par indicateur](images/winner_better_share.png)
+
+![Serve Score du vainqueur et du perdant, un point par match](images/serve_score.png)
+
+## Données
+
+Source : [ATP Tennis Rankings, Results, and Stats](https://www.kaggle.com/datasets/warcoder/atp-tennis-rankings-results-and-stats1968-2023), publié sur Kaggle à partir de la base tennis_atp de Jeff Sackmann, sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr). Les fichiers de ce dépôt et les valeurs qui en dérivent restent soumis à cette licence.
+
+| Fichier | Contenu |
 | --- | --- |
-| **82 %** | des matchs : le vainqueur gagne plus de points sur sa 1re balle que le perdant. C'est l'indicateur le plus discriminant. |
-| **56 %** | seulement pour le pourcentage de premières balles : presque du hasard. |
-| **≈ 82 %** | sur chacune des trois surfaces : la surface ne change pas la hiérarchie des indicateurs. |
-| **88 %** | des matchs : le joueur avec le meilleur *Serve Performance Score* gagne. |
-| **r = 0,67** | entre la taille d'un joueur et son taux d'aces sur la saison. |
+| `data/atp_matches_2023.csv` | 2 242 matchs en simple : surface, classements, statistiques de service |
+| `data/atp_players.csv` | Fiche des joueurs, utilisée pour la taille |
 
-## 🗂️ Dataset
+Le fichier 2023 s'arrête au tournoi de Winston-Salem, commencé le 21 août : l'US Open et l'automne n'y figurent pas. Quand le notebook parle de la saison 2023, il s'agit de cette période.
 
-Données issues de **Kaggle**, qui reprend le dépôt open source [tennis_atp de Jeff Sackmann](https://www.kaggle.com/datasets/warcoder/atp-tennis-rankings-results-and-stats1968-2023) (licence CC BY-NC-SA 4.0).
+## Méthode
 
-| Fichier | Contenu | Utilisation |
-| --- | --- | --- |
-| `atp_matches_2023.csv` | 1 ligne par match : surface, classements, statistiques de service du vainqueur (`w_`) et du perdant (`l_`) | Toute l'analyse |
-| `atp_players.csv` | Fiche des joueurs (taille, main, nationalité…) | Bonus taille / aces |
+1. **Nettoyage.** 113 matchs sans statistiques de service (dont 96 en Coupe Davis) et 54 matchs interrompus sont écartés. Restent 2 075 matchs : 921 sur dur, 832 sur terre battue, 322 sur gazon.
+2. **Indicateurs.** Six taux par joueur et par match, pour neutraliser la durée des rencontres.
+3. **Comparaison** des vainqueurs et des perdants, au total puis par surface et selon le classement.
+4. **Serve Score**, un indicateur propre à ce projet, calculé sur des taux standardisés :
+   `0,4 × points gagnés sur 1re balle + 0,3 × points gagnés sur 2e balle + 0,2 × aces − 0,1 × doubles fautes`
 
-## 🛠️ Méthodologie
+L'étude est descriptive : elle n'utilise aucun modèle prédictif.
 
-```text
-Data Cleaning  →  Feature Engineering  →  Winner vs Loser  →  Surface Analysis  →  Upset Analysis  →  Serve Performance Score
-```
-
-1. **Nettoyage** : suppression des matchs sans statistiques de service (113, surtout en Coupe Davis) et des abandons ou forfaits (54). Le vainqueur d'un abandon n'a pas « gagné au service ». **2 075 matchs conservés** (Hard 921, Clay 832, Grass 322).
-2. **Indicateurs** : des taux plutôt que des valeurs brutes, pour ne pas favoriser les matchs longs.
-
-   | Indicateur | Calcul |
-   | --- | --- |
-   | Taux d'aces | aces / points au service |
-   | Taux de doubles fautes | doubles fautes / points au service |
-   | % de premières balles | 1res balles réussies / points au service |
-   | % de points gagnés sur 1re balle | points gagnés / 1res balles réussies |
-   | % de points gagnés sur 2e balle | points gagnés / 2es balles jouées |
-   | % de balles de break sauvées | sauvées / concédées (vide si aucune concédée) |
-
-3. **Vainqueurs contre perdants** : moyennes, et surtout la **part des matchs où le vainqueur fait mieux** que le perdant (50 % = l'indicateur ne distingue rien).
-4. **Surface** : même comparaison sur gazon, dur et terre battue.
-5. **Upsets** : matchs gagnés par le joueur le moins bien classé (`winner_rank > loser_rank`).
-6. **Serve Performance Score** : indicateur personnel (non officiel) construit à partir de z-scores :
-   `0,4 × 1re balle gagnée + 0,3 × 2e balle gagnée + 0,2 × aces − 0,1 × doubles fautes`.
-7. **Bonus** : jointure avec `atp_players.csv` pour croiser la taille et le taux d'aces.
-
-Outils : **Python, pandas, NumPy, Matplotlib**. Aucun modèle de machine learning : uniquement des statistiques descriptives.
-
-## 📈 Principaux résultats
-
-### 1. Les vainqueurs servent mieux sur les six indicateurs
-
-![Comparaison vainqueurs / perdants](images/serve_comparison.png)
-
-Les écarts les plus nets portent sur l'**efficacité** : +10 points sur 1re balle, +10 points sur 2e balle, +15 points de balles de break sauvées. La **régularité** (pourcentage de premières balles) ne fait presque aucune différence : +1,6 point.
-
-### 2. Ce qui compte, c'est de gagner le point derrière la 1re balle
-
-![Indicateurs les plus discriminants](images/winner_better_share.png)
-
-Le vainqueur fait mieux sur la 1re balle dans **82 %** des matchs et sur la 2e dans **77 %**. Les aces (63 %) et les doubles fautes (57 %) comptent beaucoup moins qu'on pourrait le penser.
-
-### 3. La surface change le niveau du service, pas son pouvoir de distinction
-
-![Taux d'aces par surface](images/ace_rate_by_surface.png)
-
-Il y a presque deux fois moins d'aces sur terre battue (5 %) que sur gazon ou sur dur (≈ 9 %). Pourtant l'écart vainqueur / perdant sur 1re balle reste d'environ **10 points sur les trois surfaces** : sur terre, on gagne sa 1re balle grâce au coup suivant plutôt que grâce à l'ace.
-
-### 4. Le Serve Score désigne le vainqueur dans 88 % des matchs
-
-![Serve Score vainqueur vs perdant](images/serve_score.png)
-
-Chaque point est un match. Sous la diagonale, le vainqueur avait le meilleur score. Le score est stable selon la surface (87–88 %), mais moins fiable lors des upsets (82 % contre 91 %).
-
-### Bonus : les grands joueurs font plus d'aces
-
-![Taille et taux d'aces](images/height_vs_ace_rate.png)
-
-Sur 118 joueurs (≥ 10 matchs), 10 cm de plus correspondent à environ **+3,8 points de taux d'aces**. Les joueurs de plus de 1,95 m font 12 % d'aces, contre 5 % pour ceux de 1,80 m ou moins.
-
-## ✅ Conclusion
-
-- **Le service est très lié à la victoire** : le vainqueur gagne plus de points sur son service dans 91,5 % des matchs.
-- **L'indicateur clé est le % de points gagnés sur 1re balle**, suivi de la 2e balle. Mettre beaucoup de premières balles ou faire des aces ne suffit pas : c'est la qualité du point derrière le service qui fait la différence.
-- **Le gazon favorise le service** (plus d'aces, plus de jeux tenus), mais il ne le rend pas plus décisif : la hiérarchie des indicateurs est la même sur toutes les surfaces.
-- **Les upsets ne s'expliquent qu'en partie par le service** : le moins bien classé ne sert pas mieux qu'un favori vainqueur, et l'écart au service se resserre (8 points sur 1re balle contre 11). La surprise se joue probablement davantage au retour et sur les points importants.
-- Un **Serve Score simple** suffit à désigner le vainqueur dans 88 % des cas.
-
-**Limites** : une seule saison et seulement le circuit principal. Les statistiques de service dépendent aussi du retour adverse : on mesure des associations, pas des causes.
-
-## 🚀 Lancer le projet
+## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/Dakarioo/ATP-Serve-Impact-Analysis.git
-cd ATP-Serve-Impact-Analysis
+git clone https://github.com/Dakarioo/Analyse_du_service_ATP.git
+cd Analyse_du_service_ATP
 pip install -r requirements.txt
 jupyter lab notebooks/analyse_atp.ipynb
 ```
 
-Le notebook lit les données dans `data/` et enregistre les graphiques dans `images/` (chemins relatifs depuis `notebooks/`).
+Pour régénérer les données du site, lancer les tests et l'afficher en local :
 
-## 📁 Structure
+```bash
+python scripts/export_results.py
+python -m unittest discover tests
+python -m http.server --directory site
+```
+
+À chaque envoi sur `main`, GitHub Actions rejoue le notebook, compare ses sorties aux chiffres du site, puis publie le dossier `site/`.
+
+## Structure
 
 ```text
-ATP-Serve-Impact-Analysis/
-├── data/
-│   ├── atp_matches_2023.csv
-│   └── atp_players.csv
-├── notebooks/
-│   └── analyse_atp.ipynb    # code, graphiques et interprétations
-├── images/                  # graphiques exportés par le notebook
-├── README.md
-├── requirements.txt
-└── .gitignore
+data/                 Les deux fichiers CSV utilisés
+notebooks/            Analyse complète, commentée
+images/               Figures produites par le notebook
+scripts/              Export des résultats vers le site
+site/                 Site statique : HTML, CSS, JavaScript
+tests/                Cohérence entre données, notebook et site
+docs/                 Rapport de mise en ligne
 ```
+
+Outils : Python, pandas, NumPy, Matplotlib et Jupyter pour l'analyse. Le site n'utilise aucune bibliothèque. Ses polices, Archivo et Source Serif 4, sont sous licence SIL Open Font.
+
+## Limites et suites possibles
+
+- Ces résultats décrivent des associations, pas des causes. Les points gagnés au service dépendent aussi du retour adverse.
+- Huit mois et un seul niveau de compétition ne permettent pas de généraliser à d'autres saisons.
+- Les poids du Serve Score sont choisis, et le score est évalué sur les matchs qui ont servi à le construire.
+- Une disqualification codée `Def.` échappe au filtre des matchs interrompus. L'écarter déplacerait quelques pourcentages de 0,1 point au plus.
+
+Pistes : ajouter des intervalles de confiance, surtout pour le gazon ; étendre l'étude à plusieurs saisons ; analyser le retour en regard du service.
+
+## Auteur
+
+Antonin Cavory-Dupuis, [@Dakarioo](https://github.com/Dakarioo) sur GitHub.
